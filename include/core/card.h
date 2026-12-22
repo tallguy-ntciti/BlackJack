@@ -38,6 +38,7 @@ typedef struct CARD
 
 CARD create_card(FACE face, HOUSE house);
 bool verify_card(const CARD card);
+void print_card(const CARD* );
 
 #endif
 

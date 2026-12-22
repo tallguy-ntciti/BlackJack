@@ -6,13 +6,13 @@ CARD create_card(FACE face, HOUSE house)
     bool invalid_face = false, invalid_house = false;
     if (face < ACE || face > KING)
     {
-        printf("Invalid face name");
+        printf("Invalid face name\n");
         invalid_face = true;
     }
     
     if (house < SPADES || house > DIAMONDS)
     {
-        printf("Invalid house name");
+        printf("Invalid house name\n");
         invalid_house = true;
     }
 
@@ -30,12 +30,12 @@ bool verify_card(const CARD card)
     bool invalid_face = false, invalid_house = false;
     if (card.face < ACE || card.face > KING)
     {
-        printf("Invalid face name");
+        printf("Invalid face name\n");
         invalid_face = true;
     }
     if (card.house < SPADES || card.house > DIAMONDS)
     {
-        printf("Invalid house name");
+        printf("Invalid house name\n");
         invalid_house = true;
     }
     if (invalid_face || invalid_house)
@@ -48,6 +48,32 @@ bool verify_card(const CARD card)
 }
 
 
+const char *const house_names[] = {
+    [INVALID_HOUSE] = "Invalid_house",
+    [SPADES]   = "Spades",
+    [HEARTS]   = "Hearts",
+    [CLOVERS]    = "Clovers",
+    [DIAMONDS] = "Diamonds"
+};
 
+const char *const face_names[] = {
+    [INVALID_FACE] = "Invalid_face",
+    [ACE]   = "Ace",
+    [TWO]   = "Two",
+    [THREE] = "Three",
+    [FOUR]  = "Four",
+    [FIVE]  = "Five",
+    [SIX]   = "Six",
+    [SEVEN] = "Seven",
+    [EIGHT] = "Eight",
+    [NINE]  = "Nine",
+    [TEN]   = "Ten",
+    [JACK]  = "Jack",
+    [QUEEN] = "Queen",
+    [KING]  = "King"
+};
 
-
+void print_card(const CARD * card)
+{
+    printf("%s of %s\n", face_names[card->face], house_names[card->house]);
+}

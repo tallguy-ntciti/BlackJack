@@ -11,7 +11,8 @@ typedef struct DECK
 DECK create_deck();
 void print_deck(const DECK*);
 void shuffle_deck(DECK*);
-void cut_deck(DECK*);
+void cut_deck_by_index(DECK*, int);
+void cut_deck_by_card(DECK* , CARD);
 
 #endif
 
