@@ -1,0 +1,53 @@
+#include "core/card.h"
+#include <stdio.h>
+
+CARD create_card(FACE face, HOUSE house)
+{
+    bool invalid_face = false, invalid_house = false;
+    if (face < ACE || face > KING)
+    {
+        printf("Invalid face name");
+        invalid_face = true;
+    }
+    
+    if (house < SPADES || house > DIAMONDS)
+    {
+        printf("Invalid house name");
+        invalid_house = true;
+    }
+
+    if (invalid_face || invalid_house)
+    {
+        CARD invalid_card = {INVALID_FACE, INVALID_HOUSE};
+        return invalid_card;
+    }
+    CARD card = {face, house};
+    return card;
+}
+
+bool verify_card(const CARD card)
+{
+    bool invalid_face = false, invalid_house = false;
+    if (card.face < ACE || card.face > KING)
+    {
+        printf("Invalid face name");
+        invalid_face = true;
+    }
+    if (card.house < SPADES || card.house > DIAMONDS)
+    {
+        printf("Invalid house name");
+        invalid_house = true;
+    }
+    if (invalid_face || invalid_house)
+    {
+        CARD invalid_card = {INVALID_FACE, INVALID_HOUSE};
+        return false;
+    }
+
+    return true;
+}
+
+
+
+
+
