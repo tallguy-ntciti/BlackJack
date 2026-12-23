@@ -19,7 +19,7 @@ DECK create_deck()
 
 void print_deck(const DECK* deck)
 {
-    for (int i = 0; i < 52; i++)
+    for (int i = 0; i < DECK_SIZE; i++)
     {
         print_card(&deck->deck[i]);
     }
@@ -27,7 +27,7 @@ void print_deck(const DECK* deck)
 
 void cut_deck_by_index(DECK* deck, int cut_point)
 {
-    if (cut_point > 52 || cut_point < 1)
+    if (cut_point > DECK_SIZE || cut_point < 1)
     {
         printf("Invalid card index\n");
         return; 
@@ -40,11 +40,11 @@ void cut_deck_by_index(DECK* deck, int cut_point)
     if(cut_point == 2)
     {
         CARD first_card = deck->deck[0];
-        for (int i = 0; i < 51; i++)
+        for (int i = 0; i < LAST_CARD_INDEX; i++)
         {
             deck->deck[i] = deck->deck[i+1];
         }
-        deck->deck[51] = first_card;
+        deck->deck[LAST_CARD_INDEX] = first_card;
     }
     else {
         for (int i = 1; i<cut_point; i++) {
@@ -62,11 +62,11 @@ void cut_deck_by_card(DECK* deck, CARD card)
     }
 
     size_t index = 0;
-    while (index < 52 && (deck->deck[index].face != card.face || deck->deck[index].house != card.house)) {
+    while (index < DECK_SIZE && (deck->deck[index].face != card.face || deck->deck[index].house != card.house)) {
         index += 1;
     }
 
-    if (index >= 52) {
+    if (index >= DECK_SIZE) {
         printf("No card of provide match exists\n");
         return;
     }
@@ -76,7 +76,7 @@ void cut_deck_by_card(DECK* deck, CARD card)
 
 void shuffle_deck(DECK* deck) {
     //using modern fisher-yates shuffle
-    size_t last_index = 51;
+    size_t last_index = LAST_CARD_INDEX;
     srand(time(NULL));
     
     while (last_index != 0)

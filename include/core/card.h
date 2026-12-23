@@ -18,7 +18,8 @@ typedef enum FACE
     TEN,
     JACK,
     QUEEN,
-    KING
+    KING,
+    BLANK,
 } FACE;
 
 typedef enum HOUSE
@@ -27,7 +28,8 @@ typedef enum HOUSE
     SPADES,
     HEARTS,
     CLOVERS,
-    DIAMONDS
+    DIAMONDS,
+    BLANK_HOUSE,
 } HOUSE;
 
 typedef struct CARD 
@@ -37,6 +39,8 @@ typedef struct CARD
 } CARD;
 
 CARD create_card(FACE face, HOUSE house);
+bool isEqual(const CARD*, const CARD*);
+bool isBlank(const CARD*);
 bool verify_card(const CARD card);
 void print_card(const CARD* );
 

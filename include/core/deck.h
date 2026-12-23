@@ -3,9 +3,12 @@
 
 #include "card.h"
 
+#define DECK_SIZE 52
+#define LAST_CARD_INDEX (DECK_SIZE-1)
+
 typedef struct DECK
 {
-    CARD deck[52];
+    CARD deck[DECK_SIZE];
 } DECK;
 
 DECK create_deck();

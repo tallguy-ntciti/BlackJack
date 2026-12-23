@@ -47,13 +47,36 @@ bool verify_card(const CARD card)
     return true;
 }
 
+bool isEqual(const CARD* card1, const CARD* card2) {
+    if (!verify_card(*card1) || !verify_card(*card2)) {
+        printf("Please enter valid card names\n Returning false\n");
+        return false;
+    }
+    if (card1->face != card2->face || card1->house != card2->house) {
+        return false;
+    }
+    return true;
+}
+
+bool isBlank(const CARD* card) {
+    if (!verify_card(*card)) {
+        printf("Invalid card passed\n Returning false\n");
+        return false;
+    }
+    if (card->face == BLANK || card->house ==BLANK_HOUSE) {
+        return true;
+    }
+    return false;
+}
+
 
 const char *const house_names[] = {
     [INVALID_HOUSE] = "Invalid_house",
     [SPADES]   = "Spades",
     [HEARTS]   = "Hearts",
     [CLOVERS]    = "Clovers",
-    [DIAMONDS] = "Diamonds"
+    [DIAMONDS] = "Diamonds",
+    [BLANK_HOUSE] = "",
 };
 
 const char *const face_names[] = {
@@ -65,15 +88,19 @@ const char *const face_names[] = {
     [FIVE]  = "Five",
     [SIX]   = "Six",
     [SEVEN] = "Seven",
-    [EIGHT] = "Eight",
-    [NINE]  = "Nine",
+    [EIGHT] = "Eight", [NINE]  = "Nine",
     [TEN]   = "Ten",
     [JACK]  = "Jack",
     [QUEEN] = "Queen",
-    [KING]  = "King"
+    [KING]  = "King",
+    [BLANK] = "",
 };
 
 void print_card(const CARD * card)
 {
-    printf("%s of %s\n", face_names[card->face], house_names[card->house]);
+    if (!isBlank(card)) {
+        printf("%s of %s\n", face_names[card->face], house_names[card->house]);
+    } else {
+        printf("\n");
+    }
 }
