@@ -5,6 +5,7 @@
 #include "core/deck.h"
 #include "core/player.h"
 #include "core/money.h"
+#include "core/rules.h"
 
 extern int no_of_players;
 extern PLAYER* all_players[];
@@ -19,6 +20,7 @@ typedef struct DEALER
     ID id;
     DECK* deck;
     PILE pile;
+    STATUS status;
 } DEALER;
 
 DEALER create_dealer();

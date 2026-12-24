@@ -3,6 +3,7 @@
 
 #include "core/pile.h"
 #include "core/money.h"
+#include "core/rules.h"
 
 #define MIN_BANKROLL 50000
 typedef struct PLAYER
@@ -11,8 +12,9 @@ typedef struct PLAYER
     PILE pile;
     Money bankroll;
     Money bet;
-    bool tookInsurance;
-    bool isBusted;
+    Money insurance_money;
+    STATUS status;
+    bool insured;
 } PLAYER;
 
 bool place_bet(PLAYER*, Money);

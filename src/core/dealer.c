@@ -70,3 +70,36 @@ void offer_insurance(const DEALER* dealer) {
     printf("No insurance on non-Ace card\n");
     insurance_offered = false;
 }
+
+void resolve_player(const DEALER* dealer, PLAYER* player) {
+    switch (player->status) {
+        case BUSTED:
+            break;
+        case BLACKJACK: 
+            player->bankroll += player->bet*5/2;
+            break;
+        case HIGHER:
+            player->bankroll += player->bet*2;
+            break;
+        case LOWER:
+            break;
+        case EQUAL:
+            if (player->insured && dealer->status == BLACKJACK) {
+                player->bankroll += player->insurance_money*3;
+            }
+            player->status = IN_PLAY;
+            player->insurance_money = 0;
+            player->insured =  false;
+            return;
+        default:
+            printf("how did we reach here");
+            break;
+    }
+    if (player->insured && dealer->status == BLACKJACK) {
+        player->bankroll += player->insurance_money*3;
+    }
+    player->bet = 0;
+    player->insurance_money = 0;
+    player->insured =  false;
+    player->status = IN_PLAY;
+}

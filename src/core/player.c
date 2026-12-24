@@ -28,22 +28,24 @@ bool buy_insurance(PLAYER* player, unsigned int upto_what_percent) {
 
     Money insurance_money = upto_what_percent * player->bankroll / 200;
     player->bankroll -= insurance_money;
-    player->tookInsurance = true;
+    player->insured = true;
+    player->insurance_money = insurance_money;
     return true;
 }
 
 PLAYER initiazePlayer() {
     
     PLAYER player = {.id = new_player_number, .bankroll = MIN_BANKROLL, .pile = create_pile(new_player_number),
-        .bet = 0,.isBusted = false, .tookInsurance = false };
+        .bet = 0,.status = IN_PLAY, .insured = false};
     return player;
 }
 
 void resetPlayer(PLAYER* player) {
     player->bankroll = MIN_BANKROLL;
     player->bet = 0;
-    player->isBusted = false;
+    player->status = IN_PLAY;
     empty_pile(&(player->pile));
-    player->tookInsurance = false;
+    player->insured = false;
+    player->insurance_money = 0;
 }
 
