@@ -30,7 +30,7 @@ void print_pile(const PILE* pile)
     }
     for (int i = 0; i < MAX_PILE_SIZE; i++)
     {
-        if (pile->pile[i].face == BLANK || pile->pile[i].house == BLANK_HOUSE)
+        if (!pile->pile[i].face_up || pile->pile[i].face == BLANK || pile->pile[i].house == BLANK_HOUSE)
         {
             continue;
         }
@@ -38,7 +38,7 @@ void print_pile(const PILE* pile)
     }
 }
 
-bool add_card_to_pile(CARD card, PILE* pile)
+bool add_card_to_pile(CARD card, PILE* pile, bool face_up)
 {
     //to add valid id
     if (!verify_card(card)) {
@@ -57,9 +57,10 @@ bool add_card_to_pile(CARD card, PILE* pile)
     
     for (int i = 0; i<MAX_PILE_SIZE; i++) {
         if (isBlank(&(pile->pile[i]))) {
+            if (face_up) { card.face_up = true;}
             pile->pile[i] = card;
+            return true;
         }
-        return 1;
     }
     printf("How is the pile full?\n Returning false\n"); 
     return false;

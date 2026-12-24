@@ -21,7 +21,7 @@ CARD create_card(FACE face, HOUSE house)
         CARD invalid_card = {INVALID_FACE, INVALID_HOUSE};
         return invalid_card;
     }
-    CARD card = {face, house};
+    CARD card = {.face =face, .house = house, .face_up = false};
     return card;
 }
 

@@ -36,6 +36,7 @@ typedef struct CARD
 {
     FACE face;
     HOUSE house;
+    bool face_up;
 } CARD;
 
 CARD create_card(FACE face, HOUSE house);

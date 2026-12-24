@@ -1,8 +1,6 @@
 #ifndef DEALER_H
 #define DEALER_H
 
-#define MAX_PILE 6
-
 #include "core/card.h"
 #include "core/deck.h"
 #include "core/player.h"
@@ -10,17 +8,22 @@
 
 extern int no_of_players;
 extern PLAYER* all_players[];
+extern ID dealer_id;
+extern bool already_shuffled;
+extern bool insurance_offered;
 
 #define MAX_CASINO_MONEY 50000000
 
 typedef struct DEALER
 {
-    unsigned int ID;
+    ID id;
     DECK* deck;
+    PILE pile;
 } DEALER;
 
+DEALER create_dealer();
 void deal_card(DEALER* dealer);
-void explain_rules(const DEALER* dealer);
+// void explain_rules(const DEALER* dealer);
 void offer_insurance(const DEALER* dealer);
 void resolve_player(const DEALER*, PLAYER*);
 
